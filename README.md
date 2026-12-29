@@ -164,7 +164,7 @@ Case-by-case workflows for each skill. Each scenario lists when to run it, the a
 | --- | --- | --- | --- |
 | Cursor | Type `/` in Agent chat, pick `design-principles`, `project-goals`, or `empirical-research` | Natural-language request when the task matches the skill `description` in `SKILL.md` | [Agent skills](https://cursor.com/docs/context/skills) |
 | Claude Code | `/design-principles`, `/project-goals`, `/empirical-research` | Same names; Claude may load the skill from context | [Extend Claude with skills](https://docs.anthropic.com/en/docs/claude-code/skills) |
-| Codex | `$design-principles`, `$project-goals`, `$empirical-research` in the prompt (CLI or IDE extension) | Implicit when the task matches the skill `name`; `description` only if `omit_skill_descriptions = false` in `~/.codex/config.toml` | [Build skills](https://developers.openai.com/codex/skills/) |
+| Codex | `$design-principles`, `$project-goals`, `$empirical-research` in the prompt (CLI or IDE extension) | Implicit when the task matches the skill `name`; `description` only if `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` (then restart Codex) | [Build skills](https://developers.openai.com/codex/skills/) |
 | Google Antigravity | `/design-principles`, `/project-goals`, `/empirical-research` in the message box | Automatic activation when the prompt matches the skill `description` | [Agent skills](https://antigravity.google/docs/skills/) |
 
 ### `design-principles`
