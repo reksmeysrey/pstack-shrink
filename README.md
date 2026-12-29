@@ -164,14 +164,14 @@ Case-by-case workflows for each skill. Each scenario lists when to run it, the a
 | --- | --- | --- | --- |
 | Cursor | Type `/` in Agent chat, pick `design-principles`, `project-goals`, or `empirical-research` | Natural-language request when the task matches the skill `description` in `SKILL.md` | [Agent skills](https://cursor.com/docs/context/skills) |
 | Claude Code | `/design-principles`, `/project-goals`, `/empirical-research` | Same names; Claude may load the skill from context | [Extend Claude with skills](https://docs.anthropic.com/en/docs/claude-code/skills) |
-| Codex | `$design-principles`, `$project-goals`, `$empirical-research` in the prompt (CLI or IDE extension) | Implicit selection when the task matches the skill name or `description` | [Build skills](https://developers.openai.com/codex/skills/) |
+| Codex | `$design-principles`, `$project-goals`, `$empirical-research` in the prompt (CLI or IDE extension) | Implicit when the task matches the skill `name`; `description` only if `omit_skill_descriptions = false` in `~/.codex/config.toml` | [Build skills](https://developers.openai.com/codex/skills/) |
 | Google Antigravity | `/design-principles`, `/project-goals`, `/empirical-research` in the message box | Automatic activation when the prompt matches the skill `description` | [Agent skills](https://antigravity.google/docs/skills/) |
 
 ### `design-principles`
 
 | Scenario | When to use it | Output artifact |
 | --- | --- | --- |
-| Bootstrap principles in an existing repo | No principles file (or you are about to change architecture, dependencies, or several modules) | `docs/design-principles.md`: 6–10 `DP-<n>` cards (status, scope, rule, reject, evidence, enforcement, exceptions), priority when principles conflict, 3–5 reference cases, `Changes` log |
+| Bootstrap principles in an existing repo | No principles file, and you are about to propose an architecture, add a dependency, or change several modules | `docs/design-principles.md`: 6–10 `DP-<n>` cards (status, scope, rule, reject, evidence, enforcement, exceptions), priority when principles conflict, 3–5 reference cases, `Changes` log |
 | Review a change against principles | Two or more valid implementations, or a diff that introduces a pattern, crosses a module boundary, or adds a dependency | Short rationale citing `DP-<n>` IDs; diff checked against confirmed principles or scoped exceptions before finish |
 | Record a human override | A reviewer reverses your choice, grants a one-time exception, or corrects a vague rule | Updated `docs/design-principles.md`: new or revised `DP-<n>`, scoped exception (reason, date, approver), or reference-case row; user sees the diff |
 | Refresh stale principles | Documentation drifts from code, architecture migrated, or principles file is outdated | In-place edit of `docs/design-principles.md` (stable IDs): re-read repo, last 20–30 merged PRs (or `git log` if unavailable), replay reference cases until pass |
